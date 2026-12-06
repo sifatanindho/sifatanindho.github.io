@@ -1,5 +1,5 @@
-\documentclass[9pt,letterpaper]{article}
-\usepackage[margin=0.5in]{geometry}
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.65in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[hidelinks]{hyperref}
@@ -8,40 +8,41 @@
 \usepackage{tabularx}
 \usepackage{xcolor}
 \usepackage{microtype}
-\pagestyle{empty}
-\linespread{0.94}
+\pagestyle{plain}
+\linespread{1.0}
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{0pt}
 \titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
 \titlespacing*{\section}{0pt}{5pt}{2pt}
 \setlist[itemize]{leftmargin=13pt,itemsep=0.7pt,topsep=1pt,parsep=0pt,partopsep=0pt}
 \newcommand{\entry}[4]{\textbf{#1}\hfill #2\\\textit{#3}\hfill\textit{#4}\vspace{-3pt}}
-\newcommand{\project}[3]{\textbf{#1}\hfill\textit{#3}\\\textit{#2}\vspace{-3pt}}
+\newcommand{\project}[3]{\begin{tabularx}{\linewidth}{@{}X r@{}}\textbf{#1}&\textit{#3}\\\textit{#2}&\end{tabularx}\vspace{-3pt}}
 \newcommand{\pub}[1]{\item #1}
 
 \begin{document}
 
 \begin{center}
 {\LARGE\textbf{Sifatul Anindho}}\\[-1pt]
-Fort Collins, CO $\mid$ \href{mailto:sifatul.anindho@colostate.edu}{sifatul.anindho@colostate.edu} $\mid$ LinkedIn $\mid$ GitHub $\mid$ Google Scholar $\mid$ Website
+Fort Collins, CO $\mid$ \href{mailto:sifatul.anindho@colostate.edu}{sifatul.anindho@colostate.edu}
 \end{center}
 \vspace{-8pt}
 
 \section{Research Interests}
-Multimodal foundation models, vision-language reasoning, model abstention and selective prediction, post-training, reinforcement learning, intervention timing, and human-centered AI.
+LLM agents, reinforcement learning, multi-agent communication, sequential decision-making under incomplete information, credit assignment, post-training, multimodal foundation models, and human--AI collaboration.
 
 \section{Education}
 \entry{Colorado State University}{Fort Collins, CO}{Ph.D. in Computer Science, GPA: 4.00/4.00}{Expected May 2029}
-Advisor: Nikhil Krishnaswamy\\[-2pt]
+\\ Advisor: Nikhil Krishnaswamy\\[-2pt]
 \entry{Colorado State University}{Fort Collins, CO}{M.S. in Computer Science, GPA: 4.00/4.00}{July 2026}
-Advisor: Nathaniel Blanchard\\[-2pt]
+\\ Advisor: Nathaniel Blanchard\\[-2pt]
 \entry{Michigan State University}{East Lansing, MI}{B.S. in Computer Science, GPA: 3.81/4.00}{May 2024}
 
 \section{Research and Engineering Experience}
 \entry{SIGNAL Lab, Colorado State University}{Fort Collins, CO}{Graduate Research Assistant, Advisor: Nikhil Krishnaswamy}{Aug. 2026--Present}
 \begin{itemize}
+\item Investigate communication and information-seeking strategies in LLM agents operating under incomplete information, with an emphasis on reinforcement learning and credit assignment.
+\item Study training objectives, delayed value of communication, mistake attribution, and recovery in multi-turn agent interactions.
 \item Investigate evidence-aware answering, abstention, and intervention timing for vision-language models in multimodal task guidance.
-\item Develop evaluations for unsupported answering and insufficient visual evidence in lower-limb ultrasound guidance.
 \item Lead continued development and integration of the lower-limb DVT use case within the ARPA-H PARADIGM program.
 \end{itemize}
 
@@ -69,9 +70,19 @@ Advisor: Nathaniel Blanchard\\[-2pt]
 \end{itemize}
 
 \section{Selected Research and Engineering Projects}
+\project{ECHO: Learning Epistemically Adaptive Language Agents with Turn-Level Credit}{Reinforcement learning and LLM agents}{2026--Present}
+\begin{itemize}
+\item Trained and evaluated multi-turn LLM agents using reinforcement learning with turn-level epistemic credit assignment for information-seeking decisions.
+\item Developed experimental pipelines for rollout generation, reward computation, policy optimization, and trajectory-level evaluation.
+\item Evaluated agent behavior in the Clue Selector Game and CRAFT, including interactive reasoning and multi-agent coordination under incomplete information.
+\item Compared turn-level credit assignment against episodic-return GRPO using task completion, progress, clarification behavior, action validity, and oracle-based diagnostics.
+\end{itemize}
+
+\newpage
 \project{VIGIL: Real-Time Multimodal Guidance for Lower-Limb DVT Ultrasound}{ARPA-H PARADIGM}{May 2025--Present}
 \begin{itemize}
 \item Implemented major components of a real-time ROS2 guidance platform supporting live ultrasound sessions and reproducible offline evaluation from recorded ROS bags.
+\item Integrated and evaluated ML models in a real-time research system used by recruited nurses during controlled user studies.
 \item Integrated VQA, probe-state detection, task-state tracking, and vein-detection models into an end-to-end multimodal guidance pipeline.
 \item Wired outputs from multiple ROS nodes into context-rich VQA prompts for procedural guidance generation.
 \item Profiled latency across ultrasound processing, model inference, VQA generation, and interface rendering to diagnose system bottlenecks.
@@ -87,8 +98,17 @@ Advisor: Nathaniel Blanchard\\[-2pt]
 \item Built facial-behavior and multimodal feature-extraction pipelines for studying AI-assistant intervention effectiveness.
 \end{itemize}
 
-\section{Peer-Reviewed Publications}
+\project{MARGS: Multimodal Benchmark for Internal-State Modeling}{Multimodal datasets and evaluation}{2026}
 \begin{itemize}
+\item Constructed a multimodal benchmark spanning nine groups of three participants, with 359 participant-reported internal-state annotations aligned to video, audio, and language data.
+\item Evaluated visual foundation models, facial expression recognition, acoustic representations, language models, and multimodal fusion using group-disjoint validation.
+\item Compared model predictions with human observer annotations to characterize limitations of inferring internal states from observable behavior.
+\end{itemize}
+
+
+\section{Publications}
+\begin{itemize}
+\pub{A. Nath et al. "ECHO: Learning Epistemically Adaptive Language Agents with Turn-Level Credit. Preprint, 2026.}
 \pub{\textbf{S. Anindho}, et al. ``Ordered Network Analysis of Epistemic Emotions during Collaborative Problem Solving.'' \textit{International Conference on Artificial Intelligence in Education (AIED)}, 2026.}
 \pub{V. Venkatesha, et al. ``Using LLMs to Annotate Pedagogical Moves: You Know What I Mean?'' \textit{International Conference on Artificial Intelligence in Education (AIED)}, 2026.}
 \pub{\textbf{S. Anindho}, et al. ``Evaluating Web-Trained Facial Expression Recognition in Collaborative Problem Solving.'' \textit{IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)}, 2026.}
@@ -99,23 +119,24 @@ Advisor: Nathaniel Blanchard\\[-2pt]
 \pub{\textbf{S. Anindho}, et al. ``An Exploration of Internal States in Collaborative Problem Solving.'' \textit{International Conference on Human-Computer Interaction (HCII)}, pp. 135--150, 2025.}
 \end{itemize}
 
+\newpage
 \section{Open-Source Software}
-\project{TRACE: Transparency, Reflection, and Accountability in Collaborative Exchanges}{Used by DARPA FACT and NSF iSAT}{June 2025--Mar. 2026}
+\project{\href{https://github.com/csu-signal/TRACE/}{TRACE: Transparency, Reflection, and Accountability in Collaborative Exchanges}}{Used by DARPA FACT and NSF iSAT}{June 2025--Mar. 2026}
 \begin{itemize}
 \item Contributed to a reusable platform for constructing and running complex multimodal human-AI interaction demonstrations.
 \end{itemize}
 
-\project{Lab Operations Scheduler}{Used by the CSU Department of Computer Science}{Sept. 2025--Dec. 2025}
+\project{\href{https://github.com/AtuAmbala/LabOp-Scheduler/}{Lab Operations Scheduler}}{Used by the CSU Department of Computer Science}{Sept. 2025--Dec. 2025}
 \begin{itemize}
 \item Built an integer-programming system that assigned 50 lab operators to time slots under availability and preference constraints.
 \end{itemize}
 
-\project{Multi-Label Video Annotation Tool}{Used by ARPA-H PARADIGM}{Oct. 2025}
+\project{\href{https://github.com/Blanchard-lab/multi-label-video-annotator}{Multi-Label Video Annotation Tool}}{Used by ARPA-H PARADIGM}{Oct. 2025}
 \begin{itemize}
 \item Built a desktop application for efficient multi-label annotation of research videos.
 \end{itemize}
 
-\project{Retrospective Cued-Recall Annotation Platform}{Used by DARPA FACT}{Feb. 2025}
+\project{\href{https://github.com/Blanchard-lab/sr-probe-caught-annotator}{Retrospective Cued-Recall Annotation Platform}}{Used by DARPA FACT}{Feb. 2025}
 \begin{itemize}
 \item Built a web-based platform supporting self-caught and probe-caught retrospective reporting synchronized with session video.
 \end{itemize}
@@ -132,7 +153,7 @@ Courses: Introduction to Machine Learning; Machine Learning Foundations and Prac
 Course: Algorithmic Thinking and Programming; five semesters.
 
 \section{Academic Service}
-Reviewer: ACL 2025, ACL 2026, CVPRW 2026 $\mid$ Graduate Program Committee Representative, CSU, 2026 $\mid$ Judge, CSU CURC, 2026
+Reviewer: ACL 2025, ACL 2026, CVPRW 2026, ACL Rolling Review (2026) $\mid$ Graduate Program Committee Representative, CSU, 2026 $\mid$ Judge, CSU CURC, 2026
 
 \section{Honors and Awards}
 \textbf{Outstanding Cambridge Learner Award}, University of Cambridge, 2018 --- Highest score in the world in AS Level Mathematics.\\
@@ -141,8 +162,10 @@ Reviewer: ACL 2025, ACL 2026, CVPRW 2026 $\mid$ Graduate Program Committee Repre
 \section{Technical Skills}
 \textbf{Languages:} Python, C++, Java, JavaScript/TypeScript, SQL, R, Bash, MATLAB\\
 \textbf{Machine Learning and AI:} PyTorch, TensorFlow, JAX, Hugging Face Transformers, TRL, scikit-learn, PyTorch Lightning, XGBoost, OpenCV, pandas, NumPy, SciPy\\
+\textbf{LLM Agents and Post-Training:} Multi-turn agents, multi-agent systems, tool use, reinforcement learning, GRPO, PPO, reward computation, policy optimization, rollout generation, credit assignment, agent evaluation\\
+\textbf{Model Evaluation:} Benchmark design, behavioral evaluation, error analysis, hallucination evaluation, ablation studies, group-disjoint cross-validation\\
 \textbf{Methods:} LLMs, VLMs, multimodal learning, reinforcement learning, preference optimization, fine-tuning, representation learning, uncertainty estimation, selective prediction, experimental design, statistical modeling, time-series analysis\\
-\textbf{Systems and MLOps:} ROS2, Docker, Kubernetes, Linux, Git, CI/CD, MLflow, Weights \& Biases, FastAPI, Flask, real-time inference, profiling, performance optimization\\
+\textbf{Systems and MLOps:} ROS2, Docker, Kubernetes, Linux, Git, CI/CD, MLflow, Weights \& Biases, Gradio, FastAPI, Flask, real-time inference, profiling, performance optimization\\
 \textbf{Cloud and Data:} AWS, GCP, Azure, SageMaker, Spark, PostgreSQL, MySQL, MongoDB
 
 \end{document}
